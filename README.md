@@ -15,7 +15,14 @@ Python 3.8 trở lên
 
 ## Cách chạy
 ```bash
-python contact-book.py
+python main.py
+```
+
+## Cấu trúc
+```
+contact-book/
+├── contacts.py   # dữ liệu và các hàm: thêm, xoá, tìm, xem, đọc/ghi JSON
+└── main.py       # menu, chỉ chạy khi chạy trực tiếp file này
 ```
 
 Lần chạy đầu tiên, file `contact.json` sẽ được tạo trong thư mục dự án ở lần thêm liên hệ đầu tiên.
@@ -37,8 +44,9 @@ Nhập số: 0901
 - xử lý lỗi `try/except` (`KeyboardInterrupt`, `FileNotFoundError`, `JSONDecodeError`)
 - đọc/ghi file với `with open(...)`, module `json`
 - `.gitignore` để không đưa dữ liệu cá nhân lên GitHub
+- tách module với `from ... import ...` và `if __name__ == "__main__"`
 
 ## Kế hoạch
 - [x] Kiểm tra dữ liệu nhập và thoát an toàn
 - [x] Lưu danh bạ ra file JSON
-- [ ] Tách code thành module
+- [x] Tách code thành module
