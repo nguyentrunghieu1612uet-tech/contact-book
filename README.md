@@ -21,12 +21,32 @@ python main.py
 ## Cấu trúc
 ```
 contact-book/
-├── contacts.py   # dữ liệu và các hàm: thêm, xoá, tìm, xem, đọc/ghi JSON
+├── contacts.py   # class ContactBook: thêm, xoá, tìm, xem, đọc/ghi JSON
 └── main.py       # menu, chỉ chạy khi chạy trực tiếp file này
 ```
 
 Lần chạy đầu tiên, file `contact.json` sẽ được tạo trong thư mục dự án ở lần thêm liên hệ đầu tiên.
 File này chứa dữ liệu cá nhân nên đã được đưa vào `.gitignore` và không được đẩy lên GitHub.
+
+## Dùng class `ContactBook`
+```python
+from contacts import ContactBook
+
+work = ContactBook("work.json")
+family = ContactBook("family.json")   # hai danh bạ độc lập
+
+work.add("An", "0901")                # tự lưu vào work.json
+print(len(work), len(family))         # 1 0 nếu hai file chưa có dữ liệu
+```
+
+| Method | Công dụng |
+|---|---|
+| `add(name, phone)` | Thêm liên hệ rồi tự lưu, trả về `True`/`False` |
+| `delete(name)` | Xoá liên hệ rồi tự lưu, trả về `True`/`False` |
+| `search(keyword)` | In các liên hệ có tên chứa từ khoá, trả về `True`/`False` |
+| `show_all()` | In toàn bộ danh bạ theo tên |
+| `load()` / `save()` | Đọc / ghi file JSON |
+| `len(book)` | Số liên hệ trong danh bạ |
 
 ## Ví dụ
 ```
@@ -45,8 +65,11 @@ Nhập số: 0901
 - đọc/ghi file với `with open(...)`, module `json`
 - `.gitignore` để không đưa dữ liệu cá nhân lên GitHub
 - tách module với `from ... import ...` và `if __name__ == "__main__"`
+- lập trình hướng đối tượng: class, `__init__`, `self`, method, `__len__`
 
 ## Kế hoạch
 - [x] Kiểm tra dữ liệu nhập và thoát an toàn
 - [x] Lưu danh bạ ra file JSON
 - [x] Tách code thành module
+- [x] Chuyển sang class `ContactBook`
+- [ ] Thêm decorator `@timer`
